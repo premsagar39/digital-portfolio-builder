@@ -102,7 +102,7 @@ const HeroSection = () => {
                 variant="outline"
                 className="rounded-full px-8 font-medium hover:scale-[1.03] transition-all duration-300"
               >
-                <a href="/resume/Premsagar_Resume_2026.pdf" download>
+                <a href="/resume/premsagar-data-analyst-resume.pdf" download>
                   <Download />
                   Download resume
                 </a>

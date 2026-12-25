@@ -44,7 +44,7 @@ const ContactSection = () => {
           <address className="not-italic flex flex-col gap-3 mb-10 text-muted-foreground">
             <span className="flex items-center gap-2">
               <MapPin size={16} aria-hidden="true" />
-              Gooty, Andhra Pradesh, India
+              Andhra Pradesh, India
             </span>
             <a href="tel:+917671095518" className="flex items-center gap-2 hover:text-foreground transition-colors w-fit">
               <Phone size={16} aria-hidden="true" />

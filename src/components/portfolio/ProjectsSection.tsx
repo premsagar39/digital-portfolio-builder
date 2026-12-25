@@ -3,12 +3,62 @@ import { ArrowUpRight, BarChart3, Store, Users } from "lucide-react";
 
 const projects = [
   {
+    title: "Customer Analytics",
+    subtitle: "Customer intelligence · Python + MySQL + Power BI",
+    description:
+      "Analyzed 1,067,371 retail records across 40,077 invoices and £19.01M in net revenue. Cleaned duplicates, missing customer IDs and returns, then built RFM segments, cohort retention analysis, 21 SQL analyses and 26 DAX measures. The top customer decile contributed 63.93% of identified gross spend.",
+    tools: ["Python", "MySQL", "Power BI", "DAX"],
+    achievement: "Top customer decile represented 63.93% of identified gross spend",
+    metric: "63.93%",
+    records: "1.07M",
+    icon: Users,
+    githubUrl: "https://github.com/premsagar39/customer-intelligence-revenue-analytics",
+  },
+  {
+    title: "Loan Portfolio Analytics",
+    subtitle: "Credit risk · Python + MySQL + Power BI",
+    description:
+      "Analyzed 2,260,668 accepted loans representing $34.00B in funded principal. Evaluated risk grades, loan vintages and repayment outcomes with 21 SQL analyses and 26 DAX measures; resolved-loan coverage was 59.63%, with a 19.98% charged-off share among resolved loans.",
+    tools: ["Python", "MySQL", "Power BI", "DAX"],
+    achievement: "Measured repayment outcomes across $34.00B in funded principal",
+    metric: "19.98%",
+    records: "2.26M",
+    icon: BarChart3,
+    githubUrl: "https://github.com/premsagar39/banking-credit-risk-loan-portfolio-analytics",
+  },
+  {
+    title: "Retail Demand Forecasting",
+    subtitle: "Retail analytics · Python + MySQL + Power BI",
+    description:
+      "Analyzed 3,000,888 sales records across 54 stores and 33 product families. Compared four forecasting methods using chronological validation and a 16-day holdout; Random Forest achieved 9.58% pooled WAPE versus 12.82% for seasonal-naive forecasting.",
+    tools: ["Python", "MySQL", "Power BI", "Forecasting"],
+    achievement: "Random Forest improved pooled WAPE to 9.58%",
+    metric: "9.58%",
+    records: "3.00M",
+    icon: LineChart,
+    githubUrl: "https://github.com/premsagar39/retail-sales-demand-inventory-analytics",
+  },
+  {
+    title: "Coffee Shop Sales Dashboard",
+    subtitle: "Sales reporting · Microsoft Excel",
+    description:
+      "Built an Excel dashboard using PivotTables and charts to explore sales performance, product categories and time-based trends in one clear reporting view.",
+    tools: ["Microsoft Excel", "PivotTables", "Charts"],
+    achievement: "Sales, categories and time trends brought together in one dashboard",
+    metric: "3 views",
+    records: "Excel",
+    icon: Store,
+    githubUrl: "https://github.com/premsagar39/coffee-shop-sales-excel-dashboard",
+  },
+  {
     title: "Business Sales Insights Dashboard",
     subtitle: "Sales analytics · MySQL + Power BI",
     description:
       "Identified leadership's lack of visibility into revenue drivers. Wrote 50+ optimized SQL queries on 1,800+ records and built a Power BI KPI dashboard, uncovering that 22% of revenue was concentrated in 2 product categories. Delivered self-serve interactive slicers and drill-through reports.",
     tools: ["MySQL", "Power BI", "DAX"],
     achievement: "Enabled targeted pricing & inventory strategy",
+    metric: "22%",
+    records: "1,800+",
     icon: BarChart3,
     githubUrl: "https://github.com/premsagar39/superstore-sales-analysis",
   },
@@ -19,6 +69,8 @@ const projects = [
       "Built an end-to-end Power BI dashboard analyzing 9,551 restaurants across 15 countries and 4M+ user votes. Identified high-growth cuisine segments — North Indian (3,960 units) and Chinese (2,735 units). Performed time-series and correlation analysis revealing 63.88% of non-delivery restaurants had lower popularity.",
     tools: ["Power BI", "DAX", "Power Query"],
     achievement: "Data-driven market expansion insights",
+    metric: "9.5k+",
+    records: "9,551",
     icon: Store,
     githubUrl: "https://github.com/premsagar39/zomato-restaurant-analysis-powerbi",
   },
@@ -29,6 +81,8 @@ const projects = [
       "Decomposed the telecom churn problem into testable hypotheses across contract type, tenure, and charges. Analyzed 7,000+ records using Pandas and NumPy — identifying a 27% churn rate among month-to-month customers and translating findings into actionable retention strategies.",
     tools: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly"],
     achievement: "Identified 27% churn rate & retention strategies",
+    metric: "27%",
+    records: "7,000+",
     icon: Users,
     githubUrl: "https://github.com/premsagar39/telecom-Customer-Churn-Analysis",
   },
@@ -117,11 +171,11 @@ const ProjectsSection = () => {
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <div className="rounded-md border border-border p-3">
                         <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">Key finding</span>
-                        <span className="mt-1 block font-display text-xl font-bold text-foreground">{index === 0 ? "22%" : index === 1 ? "9.5k+" : "27%"}</span>
+                        <span className="mt-1 block font-display text-xl font-bold text-foreground">{project.metric}</span>
                       </div>
                       <div className="rounded-md border border-border p-3">
                         <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">Records analyzed</span>
-                        <span className="mt-1 block font-display text-xl font-bold text-foreground">{index === 0 ? "1,800+" : index === 1 ? "9,551" : "7,000+"}</span>
+                        <span className="mt-1 block font-display text-xl font-bold text-foreground">{project.records}</span>
                       </div>
                     </div>
                     <div className="mt-4 flex h-[34%] min-h-20 items-end gap-2 border-b border-l border-border px-3 pb-0">

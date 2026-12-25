@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  ArrowUpRight,
   Braces,
   Database,
   LayoutDashboard,
@@ -200,7 +199,7 @@ const SkillsSection = () => {
                     <h3 className="font-display text-lg md:text-xl font-semibold">
                       {edu.degree}
                     </h3>
-                    <p className="text-muted-foreground text-sm">{edu.institution}</p>
+                  <p className="text-muted-foreground text-sm">{edu.institution}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="px-3 py-1 rounded-full border border-border bg-background text-sm text-muted-foreground">
