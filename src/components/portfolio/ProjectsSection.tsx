@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, BarChart3, Store, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, LineChart, Store, Users } from "lucide-react";
 
 const projects = [
   {

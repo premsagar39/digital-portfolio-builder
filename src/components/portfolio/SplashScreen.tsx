@@ -1,9 +1,6 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroProfile from "@/assets/hero-profile.png";
-import splashAnimationData from "@/assets/splash-animation.json";
-
-const Lottie = lazy(() => import("lottie-react"));
 
 const SplashScreen = () => {
   const [visible, setVisible] = useState(true);
@@ -75,18 +72,6 @@ const SplashScreen = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex items-center justify-center mb-8"
           >
-            {/* Lottie rings */}
-            <div className="absolute w-60 h-60 md:w-80 md:h-80">
-              <Suspense fallback={null}>
-                <Lottie
-                  animationData={splashAnimationData}
-                  loop
-                  autoplay
-                  style={{ width: "100%", height: "100%" }}
-                />
-              </Suspense>
-            </div>
-
             {/* Outer glow ring */}
             <motion.div
               className="absolute w-44 h-44 md:w-52 md:h-52 rounded-full"
