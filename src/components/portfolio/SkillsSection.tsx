@@ -140,9 +140,17 @@ const SkillsSection = () => {
                 key={ability.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{
+                  y: -5,
+                  rotateX: -3,
+                  rotateY: i % 2 === 0 ? 3 : -3,
+                  z: 12,
+                  transition: { type: "spring", stiffness: 260, damping: 20 },
+                }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="rounded-2xl bg-card border border-border p-6 shadow-sm hover:-translate-y-1 hover:shadow-md hover:border-foreground/30 transition-all duration-300"
+                style={{ transformStyle: "preserve-3d", transformPerspective: 900 }}
+                className="rounded-2xl bg-card border border-border p-6 shadow-sm hover:shadow-md hover:border-foreground/30 transition-all duration-300"
               >
                 <div className="w-11 h-11 rounded-xl bg-secondary flex items-center justify-center mb-4" aria-hidden="true">
                   <Icon size={20} strokeWidth={1.8} className="text-primary" />

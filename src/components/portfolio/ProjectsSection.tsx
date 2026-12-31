@@ -108,7 +108,7 @@ const ProjectsSection = () => {
           Business questions explored through data, dashboards and clear recommendations.
         </p>
 
-        <div className="grid gap-6">
+        <div className="grid gap-6" style={{ perspective: "1500px" }}>
           {projects.map((project, index) => {
             const Icon = project.icon;
             return (
@@ -116,8 +116,16 @@ const ProjectsSection = () => {
                 key={project.title}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{
+                  y: -4,
+                  rotateX: -1.5,
+                  rotateY: index % 2 === 0 ? 0.8 : -0.8,
+                  z: 12,
+                  transition: { duration: 0.3 },
+                }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
+                style={{ transformStyle: "preserve-3d" }}
                 className="group relative rounded-2xl bg-card border border-border/80 p-6 md:p-10 lg:p-12 grid lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.9fr)] gap-8 lg:gap-12 items-center overflow-hidden"
               >
                 <div>

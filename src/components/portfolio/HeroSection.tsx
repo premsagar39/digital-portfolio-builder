@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
-import heroProfile from "@/assets/hero-profile.png";
+import DataOrbit from "@/components/portfolio/DataOrbit";
 
 const words = ["Power BI Developer", "Data Analyst", "Business Analyst", "Finance Analyst", "MIS Executive"];
 
@@ -110,7 +110,7 @@ const HeroSection = () => {
             </motion.div>
           </div>
 
-          {/* Circular portrait with glow */}
+          {/* Interactive 3D analytics orbit with the circular portfolio portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -120,20 +120,9 @@ const HeroSection = () => {
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
+              className="relative flex items-center justify-center"
             >
-              <span
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-full border border-border/80"
-              />
-              <img
-                src={heroProfile}
-                alt="Premsagar, aspiring Data Analyst skilled in SQL, Power BI and Excel"
-                width={320}
-                height={320}
-                className="relative w-32 h-32 lg:w-64 lg:h-64 xl:w-72 xl:h-72 rounded-full object-cover ring-1 ring-border glow-effect"
-                loading="eager"
-              />
+              <DataOrbit />
             </motion.div>
           </motion.div>
         </div>

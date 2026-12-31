@@ -114,7 +114,11 @@ const DoorsLanding = () => {
               className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover ring-2 ring-[hsl(var(--doors-ink)/0.15)] shadow-2xl mb-10"
             />
 
-            <div className="relative flex flex-col items-center" onMouseLeave={() => setHovered(null)}>
+            <div
+              className="relative flex flex-col items-center"
+              onMouseLeave={() => setHovered(null)}
+              style={{ perspective: "1100px", transformStyle: "preserve-3d" }}
+            >
               {doors.map((door, i) => {
                 const isHovered = hovered === i;
                 const isDimmed = hovered !== null && !isHovered;
@@ -133,7 +137,19 @@ const DoorsLanding = () => {
                       zIndex: i,
                       marginTop: i === 0 ? 0 : "-1.75rem",
                     }}
-                    whileHover={{ scale: 1.03 }}
+                    whileHover={{
+                      scale: 1.03,
+                      rotateX: -5,
+                      rotateY: isHovered ? (i % 2 === 0 ? -7 : 7) : 0,
+                      z: 28,
+                    }}
+                    whileTap={{ scale: 0.98, rotateX: 0, rotateY: 0 }}
+                    style={{
+                      backgroundColor: `hsl(${door.token})`,
+                      zIndex: i,
+                      marginTop: i === 0 ? 0 : "-1.75rem",
+                      transformStyle: "preserve-3d",
+                    }}
                     className={`relative w-[min(84vw,26rem)] md:w-[min(70vw,27rem)] h-16 sm:h-20 md:h-24 rounded-full flex items-center justify-between px-6 sm:px-8 shadow-2xl transition-[width,filter] duration-300 ${
                       isHovered ? "w-[min(90vw,30rem)] brightness-110" : ""
                     } ${isDimmed ? "brightness-[0.75]" : ""} focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--doors-ink)/0.6)]`}
